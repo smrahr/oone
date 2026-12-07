@@ -34,6 +34,7 @@ export function Ribbon({ children, className, label }) {
   return (
     <div
       ref={track}
+      dir="ltr"
       className={className}
       role="region"
       aria-label={label}

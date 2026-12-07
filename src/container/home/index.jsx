@@ -5,19 +5,19 @@ import { Prism } from "./prism";
 import { SelectedWorks } from "./selected-works";
 import styles from "./home.module.css";
 
-export default function Home() {
+export default function Home({ locale, messages }) {
   return (
     <div className={styles.home} id="top">
       <a className={styles.skipLink} href="#main">
-        Skip to content
+        {messages.home.skip}
       </a>
-      <HomeHeader />
+      <HomeHeader locale={locale} labels={messages.nav} />
       <main id="main">
-        <Prism />
-        <SelectedWorks />
-        <HomeContact />
+        <Prism locale={locale} labels={messages.home} studioLabel={messages.nav.studio} />
+        <SelectedWorks locale={locale} labels={messages.home} work={messages.work} projects={messages.projects} />
+        <HomeContact locale={locale} labels={messages.contact} />
       </main>
-      <HomeFooter />
+      <HomeFooter locale={locale} labels={messages.footer} navigation={messages.nav} />
     </div>
   );
 }

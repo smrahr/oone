@@ -7,13 +7,13 @@ const projectImages = {
   headquarters: { width: 2304, height: 1280, alt: "Curved timber tables and green chairs in a shared workspace" },
 };
 
-export function ProjectImage({ id, sizes, className }) {
+export function ProjectImage({ id, alt: localizedAlt, sizes, className }) {
   const { width, height, alt } = projectImages[id];
   return (
     <Image
       width={width}
       height={height}
-      alt={alt}
+      alt={localizedAlt ?? alt}
 
       className={className}
       src={`/oone/${id}.webp`}

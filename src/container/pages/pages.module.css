@@ -21,7 +21,7 @@
 }
 
 .pageHeader a { width: fit-content; font-size: 14px; white-space: nowrap; text-decoration: none; }
-.pageHeader a:last-child { justify-self: end; }
+.pageActions { display: flex; flex-wrap: wrap; justify-content: flex-end; justify-self: end; gap: 5px 16px; }
 .pageHeader a:hover { text-decoration: underline; text-underline-offset: .25em; }
 .path { display: flex; gap: 14px; align-items: center; min-width: 0; color: #666; font-size: 13px; }
 .path span:last-child { overflow: hidden; color: #111; white-space: nowrap; text-overflow: ellipsis; }
@@ -103,7 +103,23 @@
 .studioClose { top: 95px; }
 
 .projectPage { position: relative; min-height: 100svh; padding-block: 8svh; background: #fff; }
-.projectClose { top: calc(8svh + 5px); }
+.projectActions {
+  position: absolute;
+  inset-block-start: calc(8svh + 5px);
+  inset-inline-end: 4vw;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.projectActions .close { position: relative; inset: auto; }
+.projectActions > a:first-child {
+  padding: 6px 12px;
+  border-radius: 20px;
+  background: #ffffffe0;
+}
+:lang(fa) .projectTrack .note { direction: rtl; }
+:lang(fa) :is(.archiveTitle, .contact, .note) :is(h1, h2) { letter-spacing: 0; line-height: 1.35; }
 .projectTrack {
   --ribbon-line: #e2e4e6;
   --ribbon-heading: #d7dadd;

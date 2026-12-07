@@ -4,33 +4,31 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { LanguageSwitch } from "@/i18n/language-switch";
 import styles from "./home.module.css";
 
-const destinations = [
-  ["Work", "/work"],
-  ["Studio", "/studio"],
-  ["Behind The O", "/insights"],
-  ["Contact", "/contact"],
-];
+const destinations = { work: "work", studio: "studio", insights: "insights", contact: "contact" };
 
-export function HomeNavigation({ footer = false, onNavigate, id = "primary-navigation" }) {
+export function HomeNavigation({ locale, labels, footer = false, onNavigate, id = "primary-navigation" }) {
   const pathname = usePathname();
 
   return (
     <nav
       id={footer ? undefined : id}
       className={footer ? styles.footerNavigation : styles.primaryNavigation}
-      aria-label={footer ? "Explore O·One" : "Main navigation"}
+      aria-label={footer ? labels.explore : labels.main}
       onClick={onNavigate}
     >
-      {destinations.map(([label, href]) => (
-        <Link key={href} className={styles.underline} href={href} aria-current={pathname === href ? "page" : undefined}>{label}</Link>
-      ))}
+      {Object.entries(destinations).map(([key, path]) => {
+        const href = `/${locale}/${path}`;
+        return <Link key={key} className={styles.underline} href={href} aria-current={pathname === href ? "page" : undefined}>{labels[key]}</Link>;
+      })}
+      <LanguageSwitch locale={locale} label={labels.switchLanguage} className={styles.underline} />
     </nav>
   );
 }
 
-export function HomeHeader({ studio = false }) {
+export function HomeHeader({ locale, labels, studio = false }) {
   const navigationId = studio ? "studio-navigation" : "primary-navigation";
   const [menuOpen, setMenuOpen] = useState(false);
   const header = useRef(null);
@@ -85,7 +83,7 @@ export function HomeHeader({ studio = false }) {
 
   return (
     <header className={styles.header} ref={header} data-menu-open={menuOpen}>
-      <Link href={studio ? "/" : "#top"} className={styles.brand} aria-label="O·One home" onClick={() => setMenuOpen(false)}>
+      <Link href={studio ? `/${locale}` : "#top"} className={styles.brand} aria-label={labels.home} onClick={() => setMenuOpen(false)}>
         <Image src="/oone/brand.svg" width={242} height={102} alt="O·One — Omni One" unoptimized />
       </Link>
       <button
@@ -96,9 +94,9 @@ export function HomeHeader({ studio = false }) {
         aria-expanded={menuOpen}
         onClick={() => setMenuOpen(!menuOpen)}
       >
-        {menuOpen ? "Close" : "Menu"}
+        {menuOpen ? labels.close : labels.menu}
       </button>
-      <HomeNavigation id={navigationId} onNavigate={() => setMenuOpen(false)} />
+      <HomeNavigation locale={locale} labels={labels} id={navigationId} onNavigate={() => setMenuOpen(false)} />
     </header>
   );
 }

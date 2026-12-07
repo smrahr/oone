@@ -2,19 +2,19 @@
 
 import Link from "next/link";
 import { ProjectImage } from "./project-image";
-import { order, projects } from "./content.json";
+import { order } from "./content.json";
 import styles from "./home.module.css";
 
-export function SelectedWorks() {
+export function SelectedWorks({ locale, labels, work, projects }) {
   return (
     <section id="work" className={styles.work} aria-labelledby="work-title">
-      <h2 id="work-title">Selected Works</h2>
+      <h2 id="work-title">{labels.selected}</h2>
       {order.map((id) => (
         <Link
           className={styles.project}
-          href={`/project/${id}`}
+          href={`/${locale}/project/${id}`}
           key={id}
-          aria-label={`Explore ${projects[id].title}`}
+          aria-label={`${labels.projectAction} ${projects[id].title}`}
           onPointerMove={(event) => {
             if (event.pointerType === "touch") return;
             const card = event.currentTarget;
@@ -28,7 +28,7 @@ export function SelectedWorks() {
           }}
         >
           <span className={styles.projectFace}>
-            <ProjectImage id={id} sizes="(max-width: 600px) 82vw, 52vw" />
+            <ProjectImage id={id} alt={projects[id].alt} sizes="(max-width: 600px) 82vw, 52vw" />
           </span>
           <div className={styles.projectCaption}>
             <h3 className={styles.underline}>{projects[id].title}</h3>
@@ -37,8 +37,8 @@ export function SelectedWorks() {
         </Link>
       ))}
       <div className={styles.worksCta}>
-        <p>Explore our work.<br />Different challenges. New perspectives.</p>
-        <Link href="/work">All Works</Link>
+        <p>{labels.exploreWork}<br />{work.subtitle}</p>
+        <Link href={`/${locale}/work`}>{work.title}</Link>
       </div>
     </section>
   );

@@ -37,7 +37,7 @@ function FooterArtwork({ decorative = false }) {
   );
 }
 
-export function HomeFooter() {
+export function HomeFooter({ locale, labels, navigation }) {
   return (
     <footer id="footer" className={styles.footer}>
       <div
@@ -53,15 +53,15 @@ export function HomeFooter() {
         <span className={styles.footerArtwork}><FooterArtwork /></span>
       </div>
       <div className={styles.footerLinks}>
-        <HomeNavigation footer />
+        <HomeNavigation locale={locale} labels={navigation} footer />
         <div className={styles.footerMeta}>
           <span>© 2026 O·One</span>
-          <nav aria-label="Social media">
+          <nav aria-label={labels.social}>
             <a href="https://www.facebook.com/" target="_blank" rel="noreferrer">Facebook</a>
             <a href="https://www.instagram.com/" target="_blank" rel="noreferrer">Instagram</a>
             <a href="https://www.youtube.com/" target="_blank" rel="noreferrer">Youtube</a>
           </nav>
-          <a href="#top">Back to top ↑</a>
+          <a href="#top">{labels.top}</a>
         </div>
       </div>
     </footer>

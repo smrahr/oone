@@ -16,11 +16,10 @@ function AnimatedLine({ text, offset }) {
   );
 }
 
-const first = "Got A Project In Mind?";
-const second = "Let’s See It Through Our Vision.";
 const email = "contact@o.one.com";
 
-export function HomeContact() {
+export function HomeContact({ locale, labels }) {
+  const { homeHeading: first, homeCopy: second } = labels;
   const section = useRef(null);
 
   useEffect(() => {
@@ -35,11 +34,11 @@ export function HomeContact() {
   }, []);
 
   return (
-    <section ref={section} id="contact" className={styles.contact} aria-label="Contact O·One">
+    <section ref={section} id="contact" className={styles.contact} aria-label={labels.eyebrow}>
       <p>
-        <AnimatedLine text={first} offset={0} /><br />
-        <AnimatedLine text={second} offset={first.length} /><br />
-        <a href={`mailto:${email}`} className={styles.underline}>
+        {locale === "fa" ? first : <AnimatedLine text={first} offset={0} />}<br />
+        {locale === "fa" ? second : <AnimatedLine text={second} offset={first.length} />}<br />
+        <a dir="ltr" href={`mailto:${email}`} className={styles.underline}>
           <AnimatedLine text={email} offset={first.length + second.length} />
         </a>
       </p>

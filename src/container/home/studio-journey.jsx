@@ -5,7 +5,7 @@ import { Ribbon, RibbonCopy } from "./ribbon";
 import { paintPrism } from "./paint-prism";
 import styles from "./home.module.css";
 
-export function StudioJourney() {
+export function StudioJourney({ label }) {
   const canvas = useRef(null);
 
   useEffect(() => {
@@ -63,7 +63,7 @@ export function StudioJourney() {
   return (
     <>
       <canvas ref={canvas} className={styles.studioPrism} aria-hidden="true" />
-      <Ribbon className={styles.studioJourney} label="Studio preview">
+      <Ribbon className={styles.studioJourney} label={label}>
         <RibbonCopy />
         <div className={styles.studioVisual} aria-hidden="true" />
         <div className={`${styles.studioVisual} ${styles.studioPortrait}`} aria-hidden="true" />

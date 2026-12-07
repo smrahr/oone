@@ -1,9 +1,10 @@
 import Link from "next/link";
-import { notes, order, projects } from "../home/content.json";
+import { order } from "../home/content.json";
 import { ProjectImage } from "../home/project-image";
 import { Ribbon, RibbonCopy } from "../home/ribbon";
 import homeStyles from "../home/home.module.css";
 import { DesignNote } from "./notes-page";
+import { LanguageSwitch } from "@/i18n/language-switch";
 import { ClosePage } from "./page-frame";
 import styles from "./pages.module.css";
 
@@ -16,8 +17,10 @@ function ProjectPeek({ id, className }) {
   );
 }
 
-export function ProjectPage({ id }) {
-  const { title } = projects[id];
+export function ProjectPage({ id, locale, messages }) {
+  const { notesContent: notes, projects, work } = messages;
+  const { title, alt } = projects[id];
+  const direction = locale === "fa" ? "rtl" : "ltr";
   const index = order.indexOf(id);
   const previous = order[index - 1];
   const next = order[index + 1];
@@ -29,20 +32,23 @@ export function ProjectPage({ id }) {
       <h1 className={homeStyles.srOnly}>{title}</h1>
       <ProjectPeek id={previous} className={styles.previousPeek} />
       <ProjectPeek id={next} className={styles.nextPeek} />
-      <ClosePage className={styles.projectClose} />
-      <Ribbon className={styles.projectTrack} label={`${title} project`}>
-        <ProjectImage id={id} sizes="(max-width: 900px) 85vw, 65vw" className={styles.projectCover} />
+      <div className={styles.projectActions}>
+        <LanguageSwitch locale={locale} label={messages.nav.switchLanguage} />
+        <ClosePage locale={locale} label={messages.frame.close} />
+      </div>
+      <Ribbon className={styles.projectTrack} label={locale === "fa" ? `${work.project} ${title}` : `${title} project`}>
+        <ProjectImage id={id} alt={alt} sizes="(max-width: 900px) 85vw, 65vw" className={styles.projectCover} />
         <RibbonCopy />
-        <DesignNote note={notes[note]} />
+        <DesignNote note={notes[note]} label={messages.notes.title} />
         <div className={styles.projectPlaceholder} aria-hidden="true" />
         <div className={`${styles.projectPlaceholder} ${styles.projectPortrait}`} aria-hidden="true" />
-        {seed % 2 === 1 && <DesignNote note={notes[(note + 2) % notes.length]} />}
+        {seed % 2 === 1 && <DesignNote note={notes[(note + 2) % notes.length]} label={messages.notes.title} />}
         <RibbonCopy />
         <div className={styles.projectPlaceholder} aria-hidden="true" />
-        <nav className={styles.projectLinks} aria-label="More projects">
-          {previous && <Link href={`/project/${previous}`}>← {projects[previous].title}</Link>}
-          <Link href="/work">All Works</Link>
-          {next && <Link href={`/project/${next}`}>{projects[next].title} →</Link>}
+        <nav className={styles.projectLinks} dir={direction} aria-label={work.more}>
+          {previous && <Link href={`/${locale}/project/${previous}`}>{locale === "fa" ? "→" : "←"} {projects[previous].title}</Link>}
+          <Link href={`/${locale}/work`}>{work.title}</Link>
+          {next && <Link href={`/${locale}/project/${next}`}>{projects[next].title} {locale === "fa" ? "←" : "→"}</Link>}
         </nav>
       </Ribbon>
     </main>

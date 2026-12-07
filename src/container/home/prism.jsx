@@ -14,7 +14,7 @@ function ease(start, end, value) {
   return t * t * (3 - 2 * t);
 }
 
-export function Prism() {
+export function Prism({ locale, labels, studioLabel }) {
   const section = useRef(null);
   const stage = useRef(null);
   const canvas = useRef(null);
@@ -161,13 +161,12 @@ export function Prism() {
           ))}
         </svg>
         <h1 id="hero-title" className={styles.heroTitle}>
-          <span>Multidisciplinary Thinking,</span>
-          <span>One Integrated Vision.</span>
+          {labels.headline.map((line) => <span key={line}>{line}</span>)}
         </h1>
-        <Link className={styles.prismLink} href="/studio" aria-label="Discover O·One through the prism">
-          <span>Studio →</span>
+        <Link className={styles.prismLink} href={`/${locale}/studio`} aria-label={labels.prism}>
+          <span>{studioLabel} {locale === "fa" ? "←" : "→"}</span>
         </Link>
-        <a className={styles.scrollGuide} href="#prism-intro">Scroll</a>
+        <a className={styles.scrollGuide} href="#prism-intro">{labels.scroll}</a>
         <div className={styles.progress} aria-hidden="true">
           {photos.map((photo, index) => <i key={photo} data-active={index === slide} />)}
         </div>
