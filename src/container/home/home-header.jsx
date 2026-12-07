@@ -1,20 +1,104 @@
+"use client";
+
 import Image from "next/image";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
 import styles from "./home.module.css";
 
-export function HomeHeader() {
+const destinations = [
+  ["Work", "/work"],
+  ["Studio", "/studio"],
+  ["Behind The O", "/insights"],
+  ["Contact", "/contact"],
+];
+
+export function HomeNavigation({ footer = false, onNavigate, id = "primary-navigation" }) {
+  const pathname = usePathname();
+
   return (
-    <header
-      className={`${styles.header} fixed inset-x-0 top-0 z-5 flex h-18 items-center justify-between md:h-[90px]`}
+    <nav
+      id={footer ? undefined : id}
+      className={footer ? styles.footerNavigation : styles.primaryNavigation}
+      aria-label={footer ? "Explore O·One" : "Main navigation"}
+      onClick={onNavigate}
     >
-      <a href="#top" className={styles.brand} aria-label="O·One home">
-        <Image
-          src="/oone/logo.svg"
-          width={140}
-          height={58}
-          alt="O·One — Omni One"
-          unoptimized
-        />
-      </a>
+      {destinations.map(([label, href]) => (
+        <Link key={href} className={styles.underline} href={href} aria-current={pathname === href ? "page" : undefined}>{label}</Link>
+      ))}
+    </nav>
+  );
+}
+
+export function HomeHeader({ studio = false }) {
+  const navigationId = studio ? "studio-navigation" : "primary-navigation";
+  const [menuOpen, setMenuOpen] = useState(false);
+  const header = useRef(null);
+  const toggle = useRef(null);
+
+  useEffect(() => {
+    if (studio) return;
+
+    const node = header.current;
+    const work = document.getElementById("work");
+    const footer = document.getElementById("footer");
+    function updateTone() {
+      const headerMiddle = node.offsetHeight / 2;
+      const footerTop = footer.getBoundingClientRect().top;
+      node.dataset.darkInk = work.getBoundingClientRect().top <= headerMiddle && footerTop > headerMiddle;
+
+      const footerEntry = 1 - footerTop / window.innerHeight;
+      const progress = Math.max(0, Math.min(1, (footerEntry - 0.02) / 0.43));
+      node.style.setProperty("--header-opacity", 1 - progress * progress * (3 - 2 * progress));
+      node.dataset.footerVisible = footerEntry >= 0.45;
+    }
+
+    updateTone();
+    window.addEventListener("scroll", updateTone, { passive: true });
+    window.addEventListener("resize", updateTone);
+    return () => {
+      window.removeEventListener("scroll", updateTone);
+      window.removeEventListener("resize", updateTone);
+    };
+  }, [studio]);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+
+    function closeOutside(event) {
+      if (!header.current?.contains(event.target)) setMenuOpen(false);
+    }
+
+    function closeOnEscape(event) {
+      if (event.key !== "Escape") return;
+      setMenuOpen(false);
+      toggle.current?.focus();
+    }
+
+    document.addEventListener("pointerdown", closeOutside);
+    document.addEventListener("keydown", closeOnEscape);
+    return () => {
+      document.removeEventListener("pointerdown", closeOutside);
+      document.removeEventListener("keydown", closeOnEscape);
+    };
+  }, [menuOpen]);
+
+  return (
+    <header className={styles.header} ref={header} data-menu-open={menuOpen}>
+      <Link href={studio ? "/" : "#top"} className={styles.brand} aria-label="O·One home" onClick={() => setMenuOpen(false)}>
+        <Image src="/oone/brand.svg" width={242} height={102} alt="O·One — Omni One" unoptimized />
+      </Link>
+      <button
+        ref={toggle}
+        className={styles.menuToggle}
+        type="button"
+        aria-controls={navigationId}
+        aria-expanded={menuOpen}
+        onClick={() => setMenuOpen(!menuOpen)}
+      >
+        {menuOpen ? "Close" : "Menu"}
+      </button>
+      <HomeNavigation id={navigationId} onNavigate={() => setMenuOpen(false)} />
     </header>
   );
 }

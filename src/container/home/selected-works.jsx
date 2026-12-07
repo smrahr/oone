@@ -1,63 +1,45 @@
-import Image from "next/image";
-import styles from "./home.module.css";
+"use client";
 
-const projects = [
-  {
-    id: "office",
-    title: "Mashhad Leather Office",
-    category: "Architecture / Interior Design",
-    width: 1088,
-    height: 1280,
-    alt: "White office interior with a black staircase and glass partitions",
-  },
-  {
-    id: "showroom",
-    title: "B2B Experience Showroom",
-    category: "Architecture / Interior Design",
-    width: 1088,
-    height: 1056,
-    alt: "Leather goods displayed against pale walls and dark shelving",
-  },
-  {
-    id: "accessories",
-    title: "ML Accessories",
-    category: "Industrial Design / Fashion",
-    width: 1600,
-    height: 1248,
-    alt: "Six sculptural leather accessories on a pale background",
-  },
-  {
-    id: "headquarters",
-    title: "ML headquarter",
-    category: "Architecture / Interior Design",
-    width: 1600,
-    height: 889,
-    alt: "Curved timber tables and green chairs in a shared workspace",
-  },
-];
+import Link from "next/link";
+import { ProjectImage } from "./project-image";
+import { order, projects } from "./content.json";
+import styles from "./home.module.css";
 
 export function SelectedWorks() {
   return (
-    <section
-      id="work"
-      className={`${styles.work} flex flex-col items-start`}
-      aria-labelledby="work-title"
-    >
+    <section id="work" className={styles.work} aria-labelledby="work-title">
       <h2 id="work-title">Selected Works</h2>
-      {projects.map(({ id, title, category, width, height, alt }) => (
-        <article className={styles.project} key={id}>
-          <Image
-            className="h-auto w-full bg-[#ecebe8]"
-            src={`/oone/${id}.webp`}
-            width={width}
-            height={height}
-            alt={alt}
-            sizes="(max-width: 760px) 85vw, 48vw"
-          />
-          <h3 className={styles.projectTitle}>{title}</h3>
-          <p className={styles.projectCategory}>{category}</p>
-        </article>
+      {order.map((id) => (
+        <Link
+          className={styles.project}
+          href={`/project/${id}`}
+          key={id}
+          aria-label={`Explore ${projects[id].title}`}
+          onPointerMove={(event) => {
+            if (event.pointerType === "touch") return;
+            const card = event.currentTarget;
+            const { x, y, width, height } = card.firstElementChild.getBoundingClientRect();
+            const horizontal = (event.clientX - x) / width;
+            const vertical = Math.min(1, (event.clientY - y) / height);
+            card.style.setProperty("--shine-x", `${horizontal * 100}%`);
+            card.style.setProperty("--shine-y", `${vertical * 100}%`);
+            card.style.setProperty("--tilt-x", `${(0.5 - vertical) * 12}deg`);
+            card.style.setProperty("--tilt-y", `${(horizontal - 0.5) * 16}deg`);
+          }}
+        >
+          <span className={styles.projectFace}>
+            <ProjectImage id={id} sizes="(max-width: 600px) 82vw, 52vw" />
+          </span>
+          <div className={styles.projectCaption}>
+            <h3 className={styles.underline}>{projects[id].title}</h3>
+            <p>{projects[id].category}</p>
+          </div>
+        </Link>
       ))}
+      <div className={styles.worksCta}>
+        <p>Explore our work.<br />Different challenges. New perspectives.</p>
+        <Link href="/work">All Works</Link>
+      </div>
     </section>
   );
 }

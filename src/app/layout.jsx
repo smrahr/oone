@@ -3,6 +3,7 @@ import "./globals.css";
 
 export const metadata = {
   title: "O·One",
+  icons: { icon: "/oone/brand.svg" },
 };
 
 export default function RootLayout({ children }) {

@@ -1,0 +1,65 @@
+{
+  "projects": {
+    "office": {
+      "title": "Mashhad Leather Office",
+      "category": "Architecture / Interior Design",
+      "portfolio": "architecture",
+      "intro": "An interior read through structure, light and movement.",
+      "detail": "A black stair and transparent partitions sit within a white structural frame. Different elements remain distinct while sharing one spatial composition."
+    },
+    "showroom": {
+      "title": "B2B Experience Showroom",
+      "category": "Architecture / Interior Design",
+      "portfolio": "architecture",
+      "intro": "A setting for objects, materials and encounters.",
+      "detail": "Dark shelves, pale walls and a restrained display system frame the leather pieces. The objects become the focus of the room."
+    },
+    "accessories": {
+      "title": "ML Accessories",
+      "category": "Industrial Design / Fashion",
+      "portfolio": "objects",
+      "intro": "Familiar silhouettes, explored at the scale of an object.",
+      "detail": "A small collection brings together contrasting outlines, textures and proportions. Each object has its own character within a shared presentation."
+    },
+    "headquarters": {
+      "title": "ML headquarter",
+      "category": "Architecture / Interior Design",
+      "portfolio": "architecture",
+      "intro": "A shared interior with room for different ways of working.",
+      "detail": "A long timber table, green seating and glass partitions bring individual work and collective space into the same view."
+    }
+  },
+  "order": [
+    "office",
+    "showroom",
+    "accessories",
+    "headquarters"
+  ],
+  "notes": [
+    [
+      "Design across scales",
+      "A design idea should hold up as the scale changes. In a space, that might mean carrying the proportions of the wider layout into a piece of joinery, or using the same rhythm to guide both a route and a small detail.",
+      "At each scale, we ask what the idea needs to do. A repeated proportion may tie the space together, while a change in material or spacing can mark a threshold and make it easier to read."
+    ],
+    [
+      "Material as a starting point",
+      "We consider what a material can do before deciding what it should look like. Its weight, texture, and method of fabrication give us clues about where to use it and how to join it to something else.",
+      "We look at samples beside adjacent finishes and under the light they will be used in. A surface can change character when viewed from an angle, touched repeatedly, or placed next to a material with a different sheen."
+    ],
+    [
+      "Make room for light",
+      "Light can give depth to a shallow surface, draw attention to a joint, or help someone find their way through a space. We think about where it lands and what is left in shadow as part of the composition.",
+      "The same surface can read differently across the day. A detail that catches direct light in the morning can become a quiet silhouette in the afternoon. Those shifts help us decide where to use gloss, texture, and contrast."
+    ],
+    [
+      "Clarity through restraint",
+      "We look for the elements that carry an idea and give them room. A single expressive material, a deliberate change in proportion, or an opening placed with care can give the eye a clear point of focus.",
+      "Editing is part of the design process. We revisit details as the whole comes together and ask whether each one helps someone understand, use, or move through what we have designed."
+    ],
+    [
+      "Design for everyday use",
+      "We start with the gestures a design needs to support. Where does someone put their bag when they arrive? What can they reach without changing position? Where might two people cross paths without getting in each other’s way?",
+      "These ordinary moments shape decisions about height, spacing, and layout. Following a few likely routines through a plan helps us see where a small adjustment could make a lasting difference."
+    ]
+  ]
+}
