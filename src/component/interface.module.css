@@ -1,0 +1,328 @@
+@font-face {
+  font-family: "OOne Lexend";
+  src: url("/oone/lexend.ttf") format("truetype");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "OOne Damoon";
+  src: url("/oone/damoon.woff2") format("woff2");
+  font-display: swap;
+}
+
+.button, .editorial, .placeholderLabel, .notFound {
+  font-family: "OOne Lexend", sans-serif;
+}
+
+.button, .progress {
+  --spectrum: linear-gradient(90deg, #9b4dff, #4bffd3, #3280ff);
+}
+
+.button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 12px 27px;
+  overflow: hidden;
+  border: 0;
+  background: #172024;
+  color: #fff;
+  font-size: 15px;
+  line-height: 1.4;
+  cursor: pointer;
+  transition: background-color 250ms;
+}
+
+.button[data-variant="light"] {
+  background: #fff;
+  color: #111;
+}
+
+.button:enabled:hover {
+  background: #263238;
+}
+
+.button[data-variant="light"]:enabled:hover {
+  background: #edf7f3;
+}
+
+.button:disabled {
+  opacity: .35;
+  cursor: default;
+}
+
+.button::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 3px;
+  background: var(--spectrum);
+  opacity: 0;
+  transition: opacity 250ms;
+}
+
+.button:enabled:is(:hover, :focus-visible)::after {
+  opacity: 1;
+}
+
+.button:focus-visible, .editorial:focus-visible {
+  outline: 2px solid #7650d8;
+  outline-offset: 6px;
+}
+
+.editorial {
+  position: relative;
+  display: inline-block;
+  max-width: 100%;
+  padding: 10px 0 7px;
+  color: inherit;
+  font-size: 18px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+  text-decoration: none;
+}
+
+.editorial::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 400ms ease;
+}
+
+.editorial:is(:hover, :focus-visible)::after {
+  transform: scaleX(1);
+  transform-origin: left;
+  transition: transform 720ms cubic-bezier(.22, 1, .36, 1);
+}
+
+.fan {
+  width: min(100%, 270px);
+}
+
+.fan svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.fan path {
+  fill: none;
+  stroke: #cedcdb;
+  stroke-width: .7;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: drawRays 2.8s cubic-bezier(.4, 0, .2, 1) infinite var(--ray-delay);
+}
+
+@keyframes drawRays {
+  0%, 8% { stroke-dashoffset: 1; opacity: 0; }
+  45%, 65% { stroke-dashoffset: 0; opacity: .8; }
+  100% { stroke-dashoffset: 0; opacity: 0; }
+}
+
+.progress {
+  width: min(100%, 240px);
+  height: 3px;
+  overflow: hidden;
+  background: #edf1f2;
+}
+
+.progress span {
+  display: block;
+  height: 100%;
+  background: var(--spectrum);
+  animation: wipeProgress 2.8s cubic-bezier(.4, 0, .2, 1) infinite;
+}
+
+@keyframes wipeProgress {
+  0%, 10% { clip-path: inset(0 100% 0 0); }
+  45%, 60% { clip-path: inset(0); }
+  92%, 100% { clip-path: inset(0 0 0 100%); }
+}
+
+.skeleton {
+  --image: #e6ebed;
+  --line: #d0d9dd;
+  --shimmer: linear-gradient(110deg, transparent 30%, #ffffff88 50%, transparent 72%);
+  width: 100%;
+  max-width: 360px;
+}
+
+.skeleton[data-variant="dark"] {
+  --image: #263238;
+  --line: #455158;
+  --shimmer: linear-gradient(110deg, transparent 30%, #baffdf15 48%, #aa92ff19 53%, transparent 72%);
+}
+
+.skeletonImage, .skeletonHeading, .skeletonLine, .skeletonShort {
+  position: relative;
+  overflow: hidden;
+}
+
+.skeletonImage {
+  height: 145px;
+  background: var(--image);
+}
+
+.skeletonHeading, .skeletonLine, .skeletonShort {
+  height: 8px;
+  margin-top: 12px;
+  background: var(--line);
+}
+
+.skeletonHeading {
+  width: 67%;
+  height: 15px;
+  margin-top: 22px;
+}
+
+.skeletonShort {
+  width: 43%;
+}
+
+.skeletonImage::after, .skeletonHeading::after, .skeletonLine::after, .skeletonShort::after {
+  content: "";
+  position: absolute;
+  inset: -30% -80%;
+  background: var(--shimmer);
+  animation: shimmer 3s cubic-bezier(.4, 0, .2, 1) infinite;
+}
+
+@keyframes shimmer {
+  from { transform: translateX(-150%); }
+  to { transform: translateX(300%); }
+}
+
+.imagePlaceholder {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 185px;
+  overflow: hidden;
+  background: #141b20;
+}
+
+.placeholderLabel {
+  position: relative;
+  padding: 12px;
+  color: #99a8af;
+  font-size: 13px;
+  text-align: center;
+}
+
+.placeholderMark {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 39%;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.placeholderMark svg {
+  position: absolute;
+  top: -240px;
+  left: -35px;
+  width: 240px;
+  height: 382px;
+  max-width: none;
+  overflow: visible;
+  opacity: .42;
+  fill: none;
+  stroke: #9caeb7;
+  stroke-width: 1.3;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.notFound {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 470px;
+  padding: 36px 15px;
+  overflow: hidden;
+  background: #040607;
+  color: #fff;
+  text-align: center;
+}
+
+.errorNumber {
+  position: relative;
+  font-size: clamp(110px, 18vw, 240px);
+  font-weight: 600;
+  letter-spacing: .015em;
+  line-height: 1.4;
+}
+
+.errorCode {
+  position: relative;
+}
+
+.echo {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: var(--echo-opacity, 0);
+  mask-image: radial-gradient(circle 230px at var(--pointer-x, 50%) var(--pointer-y, 50%), #000, transparent);
+  transition: opacity 180ms ease-out;
+}
+
+.echo span {
+  position: absolute;
+  inset: 0;
+  color: var(--echo-color);
+  transform: translate(calc(var(--echo-x, 0px) * var(--depth)), calc(var(--echo-y, 0px) * var(--depth)));
+  transition: transform 150ms ease-out;
+}
+
+.echo span:nth-child(1) { --echo-color: #ff304f; --depth: -1; opacity: .58; }
+.echo span:nth-child(2) { --echo-color: #ffb800; --depth: -.5; }
+.echo span:nth-child(3) { --echo-color: #19ed84; --depth: .175; }
+.echo span:nth-child(4) { --echo-color: #00cfff; --depth: .5; }
+.echo span:nth-child(5) { --echo-color: #9b4dff; --depth: 1; opacity: .58; }
+
+.errorTitle {
+  margin: 0 0 3px;
+  font-size: 22px;
+  font-weight: 400;
+  line-height: 1.8;
+}
+
+.errorDescription {
+  max-width: 480px;
+  margin: 0 0 24px;
+  color: #a4afb4;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.errorDescription :lang(fa) {
+  font-family: "OOne Damoon", sans-serif;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button, .button::after, .editorial::after, .editorial:is(:hover, :focus-visible)::after {
+    transition: none;
+  }
+
+  .fan path {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+
+  .progress span {
+    animation: none;
+  }
+
+  .skeletonImage::after, .skeletonHeading::after, .skeletonLine::after, .skeletonShort::after, .echo {
+    display: none;
+  }
+}

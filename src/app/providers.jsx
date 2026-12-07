@@ -1,7 +1,6 @@
 "use client";
 
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import type { ReactNode } from "react";
 import { isRetriableApiError } from "@/services/axios";
 
 const MAX_QUERY_RETRIES = 3;
@@ -18,7 +17,7 @@ function createQueryClient() {
   });
 }
 
-let browserQueryClient: QueryClient | undefined;
+let browserQueryClient;
 
 function getQueryClient() {
   if (typeof window === "undefined") return createQueryClient();
@@ -27,7 +26,7 @@ function getQueryClient() {
   return browserQueryClient;
 }
 
-export function Providers({ children }: { children: ReactNode }) {
+export function Providers({ children }) {
   return (
     <QueryClientProvider client={getQueryClient()}>
       {children}

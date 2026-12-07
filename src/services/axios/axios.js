@@ -1,4 +1,4 @@
-import axios, { type AxiosRequestConfig } from "axios";
+import axios from "axios";
 import qs from "qs";
 
 export const axiosInstance = axios.create({
@@ -9,18 +9,8 @@ export const axiosInstance = axios.create({
   },
 });
 
-type ApiResponse<T> = {
-  data: T;
-  pagination: {
-    totalCount: number | null;
-  };
-};
-
-export async function axiosClient<T>(
-  config: AxiosRequestConfig,
-  options?: AxiosRequestConfig,
-): Promise<ApiResponse<T>> {
-  const response = await axiosInstance.request<T>({ ...config, ...options });
+export async function axiosClient(config, options) {
+  const response = await axiosInstance.request({ ...config, ...options });
   const totalCountHeader = response.headers["x-total-count"];
   const totalCount =
     typeof totalCountHeader === "string" && totalCountHeader.trim() !== ""
@@ -38,7 +28,7 @@ export async function axiosClient<T>(
   };
 }
 
-export function isRetriableApiError(error: unknown): boolean {
+export function isRetriableApiError(error) {
   if (!axios.isAxiosError(error) || axios.isCancel(error)) return false;
 
   const status = error.response?.status;

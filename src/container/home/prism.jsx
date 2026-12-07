@@ -5,9 +5,9 @@ import Image from "next/image";
 import geometry from "./prism-geometry.json";
 import styles from "./home.module.css";
 
-const clamp = (value: number) => Math.min(1, Math.max(0, value));
+const clamp = (value) => Math.min(1, Math.max(0, value));
 
-function ease(start: number, end: number, value: number) {
+function ease(start, end, value) {
   const t = clamp((value - start) / (end - start));
   return t * t * (3 - 2 * t);
 }
@@ -15,14 +15,16 @@ function ease(start: number, end: number, value: number) {
 const colors = ["#afd1de", "#e6b9d8", "#f0d7bf", "#b3c8ed", "#c7ded1", "#e2c8eb", "#b5dbe2", "#ead9ce"];
 
 export function Prism() {
-  const section = useRef<HTMLElement>(null);
-  const stage = useRef<HTMLDivElement>(null);
-  const canvas = useRef<HTMLCanvasElement>(null);
+  const section = useRef(null);
+  const stage = useRef(null);
+  const canvas = useRef(null);
 
   useEffect(() => {
-    const region = section.current!;
-    const scene = stage.current!;
-    const surface = canvas.current!;
+    const region = section.current;
+    const scene = stage.current;
+    const surface = canvas.current;
+    if (!region || !scene || !surface) return;
+
     const ctx = surface.getContext("2d");
     if (!ctx) return;
 
@@ -36,7 +38,7 @@ export function Prism() {
       if (!frame && visible) frame = requestAnimationFrame(draw);
     }
 
-    function draw(now: number) {
+    function draw(now) {
       frame = 0;
       if (!ctx) return;
       const width = scene.clientWidth;
@@ -110,7 +112,7 @@ export function Prism() {
       if (!motion.matches) schedule();
     }
 
-    function move(event: PointerEvent) {
+    function move(event) {
       pointer = event.clientX / Math.max(1, scene.clientWidth) - 0.5;
       schedule();
     }
